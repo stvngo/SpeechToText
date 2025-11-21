@@ -1,5 +1,4 @@
 from flask import Flask, request, jsonify
-import os
 import speech_recognition as sr
 
 app = Flask(__name__)
@@ -40,6 +39,7 @@ def speech_to_text(file_name):
             return "Google Speech Recognition could not understand audio"
         except sr.RequestError as e:
             return f"Could not request results from Google Speech Recognition service; {e}"
+    
 
 if __name__ == '__main__':
     port = 8888
